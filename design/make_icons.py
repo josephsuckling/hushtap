@@ -44,11 +44,11 @@ LIVE_SETS = {
 def glyph_svg(caps=None, background=None):
   svg = open(GLYPH).read()
   if caps:
-    svg = svg.replace('stop-color="#A46CC0"', 'stop-color="%s"' % caps)
-    svg = svg.replace('stop-color="#7A4596"', 'stop-color="%s"' % caps)
+    svg = svg.replace('fill="#894FA3"', 'fill="%s"' % caps)
   if background:
     rect = '<rect width="1024" height="1024" rx="230" fill="%s"/>' % background
-    svg = svg.replace("<defs>", rect + "<defs>", 1)
+    head, tail = svg.split(">", 1)
+    svg = head + ">" + rect + tail
   return svg
 
 
