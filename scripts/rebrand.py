@@ -4,6 +4,10 @@
 Safe to run again: brand.applied.json records the values currently in the code,
 so a later run swaps those for whatever brand.json says now.
 
+The website lives in the MealBuddy repo (static_website/hushtap/), and its
+/.well-known/apple-app-site-association lists this app: update it by hand if the
+Team ID or bundle prefix changes.
+
 Usage (from the repo root):
   python3 scripts/rebrand.py           # apply
   python3 scripts/rebrand.py --dry-run # list the files that would change
@@ -147,7 +151,6 @@ def main():
           f.write(out)
 
   if not dry:
-    write_site_files(new)
     with open(APPLIED, "w") as f:
       json.dump(new, f, indent=2)
       f.write("\n")
@@ -155,33 +158,6 @@ def main():
   print(("Would change" if dry else "Changed") + " %d files:" % len(changed))
   for rel in sorted(changed):
     print("  " + rel)
-
-
-def write_site_files(brand):
-  """Files on the website that are generated from brand.json."""
-  site = os.path.join(ROOT, "site")
-  wk = os.path.join(site, ".well-known")
-  os.makedirs(wk, exist_ok=True)
-  app_id = "%s.%s" % (brand["teamId"], brand["bundlePrefix"])
-  aasa = {
-    "applinks": {
-      "details": [
-        {
-          "appIDs": [app_id],
-          "components": [{"/": "/profile/*"}, {"/": "/navigate/*"}],
-        }
-      ]
-    }
-  }
-  with open(os.path.join(wk, "apple-app-site-association"), "w") as f:
-    json.dump(aasa, f, indent=2)
-    f.write("\n")
-  cname = os.path.join(site, "CNAME")
-  if brand.get("useCustomDomain"):
-    with open(cname, "w") as f:
-      f.write(brand["domain"] + "\n")
-  elif os.path.exists(cname):
-    os.remove(cname)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@ import DeviceActivity
 import OSLog
 
 private let log = Logger(
-  subsystem: "app.hushtap",
+  subsystem: "com.js.hushtap",
   category: SoftUnblockGrantTimerActivity.id
 )
 

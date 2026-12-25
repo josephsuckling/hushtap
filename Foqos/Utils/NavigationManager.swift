@@ -10,7 +10,9 @@ class NavigationManager: ObservableObject {
     let components = URLComponents(url: url, resolvingAgainstBaseURL: true)
     guard let path = components?.path else { return }
 
-    let parts = path.split(separator: "/")
+    // Links live under themealbuddyapp.com/hushtap/, which is shared with another app.
+    var parts = path.split(separator: "/")
+    if parts.first == "hushtap" { parts.removeFirst() }
     if let basePath = parts[safe: 0], let profileId = parts[safe: 1] {
       switch String(basePath) {
       case "profile":

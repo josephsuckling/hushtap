@@ -312,9 +312,9 @@ struct BlockedProfilePhysicalUnblockSelector: View {
 #Preview {
   @Previewable @State var physicalUnblockItems: [PhysicalUnblockItem] = [
     PhysicalUnblockItem(name: "Tag 1", type: .nfc, codeValue: "04AABBCC11223344"),
-    PhysicalUnblockItem(name: "Tag 2", type: .nfc, codeValue: "https://hushtap.app/profile/tag-2"),
+    PhysicalUnblockItem(name: "Tag 2", type: .nfc, codeValue: "https://themealbuddyapp.com/hushtap/profile/tag-2"),
     PhysicalUnblockItem(
-      name: "Office QR", type: .qrCode, codeValue: "https://hushtap.app/profile/office"),
+      name: "Office QR", type: .qrCode, codeValue: "https://themealbuddyapp.com/hushtap/profile/office"),
   ]
 
   NavigationStack {

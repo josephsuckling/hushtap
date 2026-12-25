@@ -4,7 +4,7 @@ import WidgetKit
 
 enum SharedData {
   private static let suite = UserDefaults(
-    suiteName: "group.app.hushtap"
+    suiteName: "group.com.js.hushtap"
   )!
 
   // MARK: – Keys

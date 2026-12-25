@@ -5,7 +5,7 @@ import OSLog
 
 final class FilterDataProvider: NEFilterDataProvider {
   private let logger = Logger(
-    subsystem: "app.hushtap.mac.filter",
+    subsystem: "com.js.hushtap.mac.filter",
     category: "filter"
   )
   private let stateLock = NSLock()

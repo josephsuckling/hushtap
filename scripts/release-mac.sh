@@ -15,7 +15,7 @@ readonly EXPORT_OPTIONS="$REPO_ROOT/Config/MacReleaseExportOptions.plist"
 readonly APPCAST_FILE="$REPO_ROOT/appcast-macos.xml"
 readonly INFO_PLIST="$REPO_ROOT/FoqosMac/Info.plist"
 readonly DMG_BACKGROUND="$REPO_ROOT/Config/DMG/background.png"
-readonly TEAM_ID="YR54789JNV"
+readonly TEAM_ID="46G83V99D9"
 readonly DEVELOPER_ID_NAME="Developer ID Application: Ali Waseem ($TEAM_ID)"
 readonly RELEASE_BRANCH="main"
 
@@ -203,7 +203,7 @@ xcodebuild \
 [[ "$(plutil -extract CFBundleVersion raw "$APP_PATH/Contents/Info.plist")" == "$BUILD_NUMBER" ]] ||
   fail "Exported app build number does not match $BUILD_NUMBER."
 
-filter_info="$APP_PATH/Contents/Library/SystemExtensions/app.hushtap.mac.filter.systemextension/Contents/Info.plist"
+filter_info="$APP_PATH/Contents/Library/SystemExtensions/com.js.hushtap.mac.filter.systemextension/Contents/Info.plist"
 [[ "$(plutil -extract CFBundleShortVersionString raw "$filter_info")" == "$VERSION" ]] ||
   fail "System extension marketing version does not match $VERSION."
 [[ "$(plutil -extract CFBundleVersion raw "$filter_info")" == "$BUILD_NUMBER" ]] ||

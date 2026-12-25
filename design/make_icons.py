@@ -124,8 +124,9 @@ def main():
             "FoqosWidget/Assets.xcassets/FoqosStickerLogo.imageset"):
     replace_images(s, sticker, tmp)
 
-  os.makedirs(os.path.join(ROOT, "site"), exist_ok=True)
-  render(glyph_svg(None, VARIANTS["foqos-icon"][0]), os.path.join(ROOT, "site", "icon.png"), 512, tmp)
+  site = os.path.join(ROOT, "..", "mealbuddy", "static_website", "hushtap")
+  if os.path.isdir(site):
+    render(glyph_svg(None, VARIANTS["foqos-icon"][0]), os.path.join(site, "icon.png"), 512, tmp)
   shutil.rmtree(tmp)
   print("Icons rendered.")
 

@@ -198,7 +198,7 @@ struct BlockedProfileDomainsFields: View {
         "Block the same selected domains on your Mac with the Hushtap for Mac app.",
       isOn: $draft.enableMacSync,
       isDisabled: disabled,
-      learnMoreURL: URL(string: "https://hushtap.app/mac.html")
+      learnMoreURL: URL(string: "https://themealbuddyapp.com/hushtap/")
     )
     .onChange(of: draft.enableMacSync) { _, newValue in
       if newValue {

@@ -91,7 +91,8 @@ extension NFCScannerUtil: NFCTagReaderSessionDelegate {
       (payload: NFCNDEFPayload) -> URLComponents? in
       if let url = payload.wellKnownTypeURIPayload() {
         let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-        if components?.host == "hushtap.app" && components?.scheme == "https" {
+        if components?.host == "themealbuddyapp.com" && components?.scheme == "https"
+          && components?.path.hasPrefix("/hushtap/") == true {
           return components
         }
       }

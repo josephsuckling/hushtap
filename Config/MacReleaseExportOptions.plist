@@ -5,14 +5,14 @@
 	<key>destination</key>
 	<string>export</string>
 	<key>distributionBundleIdentifier</key>
-	<string>app.hushtap.mac</string>
+	<string>com.js.hushtap.mac</string>
 	<key>method</key>
 	<string>developer-id</string>
 	<key>provisioningProfiles</key>
 	<dict>
-		<key>app.hushtap.mac</key>
+		<key>com.js.hushtap.mac</key>
 		<string>Hushtap Mac Developer ID</string>
-		<key>app.hushtap.mac.filter</key>
+		<key>com.js.hushtap.mac.filter</key>
 		<string>Hushtap Filter Developer ID</string>
 	</dict>
 	<key>signingCertificate</key>
@@ -22,6 +22,6 @@
 	<key>stripSwiftSymbols</key>
 	<true/>
 	<key>teamID</key>
-	<string>YR54789JNV</string>
+	<string>46G83V99D9</string>
 </dict>
 </plist>

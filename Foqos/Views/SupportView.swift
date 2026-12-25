@@ -66,12 +66,12 @@ struct SupportView: View {
         )
 
         Text(
-          "For setup questions and common problems, visit the [Help Center](https://hushtap.app/support/). Found a bug or have an idea? [Open an issue on GitHub](https://github.com/josephsuckling/hushtap/issues)."
+          "For setup questions and common problems, visit the [Help Center](https://themealbuddyapp.com/hushtap/support/). Found a bug or have an idea? [Open an issue on GitHub](https://github.com/josephsuckling/hushtap/issues)."
         )
         .tint(themeManager.themeColor)
 
         Text(
-          "Read our [Privacy Policy](https://hushtap.app/privacy/)."
+          "Read our [Privacy Policy](https://themealbuddyapp.com/hushtap/privacy/)."
         )
         .tint(themeManager.themeColor)
       }

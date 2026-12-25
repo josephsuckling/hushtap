@@ -89,7 +89,7 @@ struct FoqosWidgetLiveActivity: Widget {
       } minimal: {
         islandProgressIcon(for: context.state, size: minimalLogoSize)
       }
-      .widgetURL(URL(string: "http://hushtap.app"))
+      .widgetURL(URL(string: "https://themealbuddyapp.com/hushtap/"))
       .keylineTint(context.state.themeColor)
     }
     .supplementalActivityFamilies([.medium])

@@ -11,7 +11,7 @@ final class FilterExtensionBundleLocatorTests: XCTestCase {
       try? fileManager.removeItem(at: applicationBundleURL)
     }
 
-    let extensionIdentifier = "app.hushtap.mac.filter"
+    let extensionIdentifier = "com.js.hushtap.mac.filter"
     let extensionContentsURL =
       applicationBundleURL
       .appendingPathComponent("Contents/Library/SystemExtensions", isDirectory: true)

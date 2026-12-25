@@ -3,9 +3,9 @@
 A free, open-source physical app blocker for iPhone. Tap an NFC tag or scan a QR code to lock
 distracting apps and websites, and tap again to unlock.
 
-- Website: https://hushtap.app
-- Privacy policy: https://hushtap.app/privacy/
-- Support: https://hushtap.app/support/
+- Website: https://themealbuddyapp.com/hushtap/
+- Privacy policy: https://themealbuddyapp.com/hushtap/privacy/
+- Support: https://themealbuddyapp.com/hushtap/support/
 
 ## Features
 
@@ -36,8 +36,10 @@ Icons are rendered from `design/hushtap-glyph.svg` with `python3 design/make_ico
 
 ## Website
 
-The `site/` folder is published to GitHub Pages by `.github/workflows/pages.yml`. It includes
-`/.well-known/apple-app-site-association`, which lets NFC tags and QR codes open the app.
+The website is the `hushtap/` section of the MealBuddy site (repo `josephsuckling/mealbuddy`,
+folder `static_website/hushtap/`). Its `/.well-known/apple-app-site-association` lists
+`46G83V99D9.com.js.hushtap` for `/hushtap/profile/*` and `/hushtap/navigate/*`, which lets NFC
+tags and QR codes open the app.
 
 ## Credits
 

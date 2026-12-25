@@ -35,8 +35,8 @@ final class MacDiagnostics: @unchecked Sendable {
   private let maxBytes: Int
   private let retention: TimeInterval
   private let now: () -> Date
-  private let queue = DispatchQueue(label: "app.hushtap.diagnostics", qos: .utility)
-  private let logger = Logger(subsystem: "app.hushtap.mac", category: "diagnostics")
+  private let queue = DispatchQueue(label: "com.js.hushtap.diagnostics", qos: .utility)
+  private let logger = Logger(subsystem: "com.js.hushtap.mac", category: "diagnostics")
   private let launchID = UUID().uuidString
   private var sequence = 0
   private var currentFile: URL?

@@ -83,7 +83,7 @@ struct ProfileWidgetEntry: TimelineEntry {
   }
 
   var destination: URL {
-    if isSessionActive || hasOtherActiveProfile { return URL(string: "https://hushtap.app")! }
+    if isSessionActive || hasOtherActiveProfile { return URL(string: "https://themealbuddyapp.com/hushtap/")! }
     return deepLinkURL ?? URL(string: "hushtap://")!
   }
 

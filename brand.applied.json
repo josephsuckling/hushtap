@@ -1,9 +1,8 @@
 {
   "appName": "Hushtap",
   "wordmark": "hushtap",
-  "bundlePrefix": "app.hushtap",
-  "teamId": "YR54789JNV",
-  "domain": "hushtap.app",
-  "githubRepo": "josephsuckling/hushtap",
-  "useCustomDomain": false
+  "bundlePrefix": "com.js.hushtap",
+  "teamId": "46G83V99D9",
+  "domain": "themealbuddyapp.com",
+  "githubRepo": "josephsuckling/hushtap"
 }
