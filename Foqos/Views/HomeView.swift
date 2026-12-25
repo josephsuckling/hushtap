@@ -48,7 +48,7 @@ struct HomeView: View {
     HomeDashboardView(
       profiles: profiles,
       sessions: recentCompletedSessions,
-      alerts: alertsManager.alerts,
+      alerts: ShotMode.screen == nil ? alertsManager.alerts : [],
       onSupportTapped: { presentation.showDonationView = true },
       onSettingsTapped: { presentation.showSettingsView = true },
       onAlertTapped: presentAlert,
@@ -235,6 +235,7 @@ struct HomeView: View {
 #Preview {
   HomeView()
     .environmentObject(RequestAuthorizer())
+    .environmentObject(TipManager())
     .environmentObject(AlertsManager())
     .environmentObject(NavigationManager())
     .environmentObject(StrategyManager())

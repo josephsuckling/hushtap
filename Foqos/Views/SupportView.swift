@@ -1,15 +1,36 @@
+import StoreKit
 import SwiftUI
+
 
 struct SupportView: View {
   let isAppInstallationBlocked: Bool
 
   @Environment(\.dismiss) private var dismiss
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.scenePhase) private var scenePhase
+  @EnvironmentObject var donationManager: TipManager
   @EnvironmentObject var themeManager: ThemeManager
 
   @State private var stampScale: CGFloat = 0.1
   @State private var stampRotation: Double = 0
   @State private var stampOpacity: Double = 0.0
+  @State private var selectedProductID: String?
+  @State private var celebrationStart: Date?
+  @State private var hasPendingCelebration = false
+  @State private var isShowingThankYou = false
+
+  private var selectedProduct: Product? {
+    donationManager.products.first { $0.id == selectedProductID } ?? donationManager.products.first
+  }
+
+  private var selectedTipEmoji: String {
+    switch selectedProduct?.id {
+    case "com.js.hushtap.tip.medium": "🤑"
+    case "com.js.hushtap.tip.large": "😱"
+    default: "❤️"
+    }
+  }
 
   var body: some View {
     NavigationStack {
@@ -21,6 +42,17 @@ struct SupportView: View {
             .frame(maxWidth: .infinity)
             .padding(20)
         }
+        .opacity(isShowingThankYou ? 0 : 1)
+        .allowsHitTesting(!isShowingThankYou)
+        .accessibilityHidden(isShowingThankYou)
+        .overlay {
+          if isShowingThankYou {
+            TipThankYouView()
+              .id(celebrationStart)
+              .frame(maxWidth: .infinity, maxHeight: .infinity)
+              .transition(.opacity)
+          }
+        }
       }
       .navigationTitle("Support")
       .navigationBarTitleDisplayMode(.inline)
@@ -29,6 +61,44 @@ struct SupportView: View {
           Button("Close", systemImage: "xmark") { dismiss() }
         }
       }
+    }
+    .overlay {
+      if let celebrationStart, !reduceMotion {
+        TipConfettiView(startDate: celebrationStart)
+          .ignoresSafeArea()
+          .allowsHitTesting(false)
+          .accessibilityHidden(true)
+      }
+    }
+    .onChange(of: donationManager.completedTipCount) {
+      hasPendingCelebration = true
+      celebrateIfReady()
+    }
+    .onChange(of: scenePhase) {
+      celebrateIfReady()
+    }
+    .sensoryFeedback(.success, trigger: donationManager.completedTipCount)
+    .task(id: celebrationStart) {
+      guard celebrationStart != nil else { return }
+      do {
+        try await Task.sleep(for: .seconds(4))
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+          isShowingThankYou = false
+        }
+        try await Task.sleep(for: .seconds(1))
+        celebrationStart = nil
+      } catch {
+        return
+      }
+    }
+  }
+
+  private func celebrateIfReady() {
+    guard hasPendingCelebration, scenePhase == .active else { return }
+    hasPendingCelebration = false
+    celebrationStart = Date()
+    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+      isShowingThankYou = true
     }
   }
 
@@ -62,16 +132,15 @@ struct SupportView: View {
 
       VStack(alignment: .leading, spacing: 16) {
         Text(
-          "Hushtap is free, has no ads and no tracking. If it has helped you, consider leaving a review or telling a friend."
+          "Hushtap is made by one person, Joseph. It's free, with no ads and no tracking, and it stays that way."
         )
 
         Text(
-          "For setup questions and common problems, visit the [Help Center](https://themealbuddyapp.com/hushtap/support/). Found a bug or have an idea? [Open an issue on GitHub](https://github.com/josephsuckling/hushtap/issues)."
+          "If it's helped you focus, a review, telling a friend or a small tip all help keep it going."
         )
-        .tint(themeManager.themeColor)
 
         Text(
-          "Read our [Privacy Policy](https://themealbuddyapp.com/hushtap/privacy/)."
+          "Need help? Visit the [Help Center](https://themealbuddyapp.com/hushtap/support/) or read the [Privacy Policy](https://themealbuddyapp.com/hushtap/privacy/)."
         )
         .tint(themeManager.themeColor)
       }
@@ -79,20 +148,124 @@ struct SupportView: View {
       .multilineTextAlignment(.leading)
       .foregroundColor(.secondary)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .fadeInSlide(delay: 0.4)
+      .fadeInSlide(delay: 0.3)
 
       Spacer()
+
+      Group {
+        if isAppInstallationBlocked {
+          Text(
+            "Even the tip jar is in focus mode. Your profile blocks new app installs, so tips are paused too. Thanks for thinking of us! See you after your session."
+          )
+          .font(.callout)
+          .foregroundStyle(.secondary)
+          .multilineTextAlignment(.center)
+          .frame(maxWidth: .infinity)
+        } else {
+          tipSection
+            .task {
+              await donationManager.loadProducts()
+              for await _ in Storefront.updates {
+                await donationManager.loadProducts()
+              }
+            }
+        }
+      }
+      .fadeInSlide(delay: 0.6)
     }
   }
+
+  private var tipSection: some View {
+    VStack(spacing: 24) {
+      if donationManager.isLoadingProducts {
+        ProgressView("Loading tips…")
+          .padding()
+      } else if let error = donationManager.productLoadingError {
+        Text(error)
+          .font(.subheadline)
+          .foregroundStyle(.secondary)
+          .multilineTextAlignment(.center)
+        Button("Try again") {
+          Task { await donationManager.loadProducts() }
+        }
+        .tint(themeManager.themeColor)
+      } else if !donationManager.products.isEmpty {
+        HStack(spacing: 0) {
+          ForEach(donationManager.products) { product in
+            Button {
+              selectedProductID = product.id
+            } label: {
+              Text(product.displayPrice)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .padding(.horizontal, 8)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background {
+                  if selectedProduct?.id == product.id {
+                    Capsule()
+                      .fill(colorScheme == .dark ? Color(.systemGray3) : .white)
+                  }
+                }
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(selectedProduct?.id == product.id ? .isSelected : [])
+          }
+        }
+        .padding(3)
+        .background(Color(.quaternarySystemFill), in: Capsule())
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Tip amount")
+        .disabled(donationManager.loadingTip)
+      }
+
+      ActionButton(
+        title: selectedProduct.map { "Tip \($0.displayPrice) \(selectedTipEmoji)" }
+          ?? "Leave a tip",
+        backgroundColor: themeManager.themeColor,
+        isLoading: donationManager.loadingTip,
+        isDisabled: selectedProduct == nil || donationManager.isLoadingProducts
+      ) {
+        guard let product = selectedProduct else { return }
+        Task { await donationManager.tip(product) }
+      }
+
+      if let error = donationManager.purchaseError {
+        Text(error)
+          .font(.subheadline)
+          .foregroundStyle(.red)
+          .multilineTextAlignment(.center)
+      }
+
+      if let message = donationManager.purchaseMessage {
+        Text(message)
+          .font(.subheadline)
+          .foregroundStyle(.secondary)
+          .multilineTextAlignment(.center)
+      }
+
+    }
+    .frame(maxWidth: .infinity)
+  }
+
 }
 
 #Preview("Support") {
   SupportView(isAppInstallationBlocked: false)
+    .environmentObject(TipManager())
     .environmentObject(ThemeManager.shared)
 }
 
 #Preview("Dark") {
   SupportView(isAppInstallationBlocked: false)
+    .environmentObject(TipManager())
     .environmentObject(ThemeManager.shared)
     .preferredColorScheme(.dark)
+}
+
+#Preview("App installs blocked") {
+  SupportView(isAppInstallationBlocked: true)
+    .environmentObject(TipManager())
+    .environmentObject(ThemeManager.shared)
 }
