@@ -11,20 +11,20 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 OUT="$HERE/out"; TMP=$(mktemp -d)
 mkdir -p "$OUT"
 
-page() { # $1 raw file, $2 title (use <br>), $3 subtitle
+page() { # $1 raw file, $2 caption
   cat > "$TMP/page.html" <<HTML
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
   html, body { margin: 0; width: 1320px; height: 2868px; overflow: hidden; }
   body { background: linear-gradient(180deg, #E9DDF2 0%, #F2F7EB 100%);
          font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; }
-  h1 { margin: 150px 70px 0; font-size: 112px; line-height: 1.12; font-weight: 800; color: #2A1F33; letter-spacing: -1px; }
+  h1 { margin: 170px 70px 0; font-size: 120px; line-height: 1.12; font-weight: 800; color: #2A1F33; letter-spacing: -1px; }
   p { margin: 40px 70px 0; font-size: 50px; font-weight: 600; color: #6E6577; }
-  .phone { position: absolute; top: 640px; left: 50%; transform: translateX(-50%);
+  .phone { position: absolute; top: 400px; left: 50%; transform: translateX(-50%);
            width: 1010px; padding: 22px; background: #2A1F33; border-radius: 142px;
            box-shadow: 0 40px 90px rgba(137, 79, 163, .25); }
   .phone img { display: block; width: 1010px; border-radius: 120px; }
 </style></head><body>
-  <h1>$2</h1><p>$3</p>
+  <h1>$2</h1>
   <div class="phone"><img src="file://$1"></div>
 </body></html>
 HTML
@@ -35,9 +35,9 @@ HTML
   echo "made $name"
 }
 
-page "$HERE/raw/1-home.png" "Tap to block.<br>Tap to breathe." "Lock distracting apps with an NFC tag"
-page "$HERE/raw/2-strategy.png" "Block apps<br>on your terms" "NFC tags, QR codes, timers or manual"
-page "$HERE/raw/3-insights.png" "Watch your<br>focus grow" "Every session, kept on your phone"
-page "$HERE/raw/4-edit.png" "Set it up<br>your way" "Breaks, schedules and emergency unblocks"
-page "$HERE/raw/5-domains.png" "Block websites<br>too" "Up to 50 sites alongside your apps"
+page "$HERE/raw/1-home.png" "Tap to block apps"
+page "$HERE/raw/2-strategy.png" "NFC, QR or timer"
+page "$HERE/raw/3-insights.png" "See your focus time"
+page "$HERE/raw/4-edit.png" "Set your own rules"
+page "$HERE/raw/5-domains.png" "Block websites too"
 rm -rf "$TMP"
