@@ -28,15 +28,15 @@ final class MacDiagnostics: @unchecked Sendable {
 
   static let shared = MacDiagnostics(
     directory: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-      .appendingPathComponent("Foqos/Diagnostics", isDirectory: true)
+      .appendingPathComponent("Hushtap/Diagnostics", isDirectory: true)
   )
 
   private let directory: URL
   private let maxBytes: Int
   private let retention: TimeInterval
   private let now: () -> Date
-  private let queue = DispatchQueue(label: "dev.ambitionsoftware.foqos.diagnostics", qos: .utility)
-  private let logger = Logger(subsystem: "dev.ambitionsoftware.foqos.mac", category: "diagnostics")
+  private let queue = DispatchQueue(label: "app.hushtap.diagnostics", qos: .utility)
+  private let logger = Logger(subsystem: "app.hushtap.mac", category: "diagnostics")
   private let launchID = UUID().uuidString
   private var sequence = 0
   private var currentFile: URL?

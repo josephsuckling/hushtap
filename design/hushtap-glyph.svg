@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A46CC0"/>
+      <stop offset="1" stop-color="#7A4596"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#E9DDF2" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <!-- angular glass: two triangles meeting at a narrow neck -->
+  <path d="M362 292 H662 Q680 292 670 308 L536 500 Q512 512 536 524 L670 716 Q680 732 662 732 H362 Q344 732 354 716 L488 524 Q512 512 488 500 L354 308 Q344 292 362 292 Z"
+        fill="url(#glass)" stroke="#CDB6DD" stroke-width="10" stroke-linejoin="round"/>
+  <!-- top sand -->
+  <path d="M424 384 H600 L512 494 Z" fill="#FBF7EE" stroke="#EADFC8" stroke-width="6" stroke-linejoin="round"/>
+  <!-- stream -->
+  <rect x="506" y="494" width="12" height="150" rx="6" fill="#FBF7EE"/>
+  <!-- bottom sand pile -->
+  <path d="M398 712 L512 628 L626 712 Z" fill="#FBF7EE" stroke="#EADFC8" stroke-width="6" stroke-linejoin="round"/>
+  <!-- caps: flat bars with a lighter inset band -->
+  <rect x="318" y="226" width="388" height="76" rx="22" fill="url(#cap)"/>
+  <rect x="346" y="244" width="332" height="14" rx="7" fill="#FFFFFF" opacity="0.28"/>
+  <rect x="318" y="722" width="388" height="76" rx="22" fill="url(#cap)"/>
+  <rect x="346" y="740" width="332" height="14" rx="7" fill="#FFFFFF" opacity="0.28"/>
+</svg>

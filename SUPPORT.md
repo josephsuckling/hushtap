@@ -1,8 +1,8 @@
 # Getting help with Foqos
 
-Start with the searchable [Help Center](https://www.foqos.app/support.html). It covers setup,
+Start with the searchable [Help Center](https://hushtap.app/support.html). It covers setup,
 blocking strategies, troubleshooting, and known limitations. Then search
-[open and closed issues](https://github.com/awaseem/foqos/issues?q=is%3Aissue) for previous answers.
+[open and closed issues](https://github.com/josephsuckling/hushtap/issues?q=is%3Aissue) for previous answers.
 
 Foqos is maintained in spare time. Individual setup support is not available, and a response or fix
 is not guaranteed. Support questions and duplicates may be closed with a link to the relevant answer.
@@ -35,7 +35,7 @@ is part of making that possible. I hope you can understand, and thank you for be
 
 ## Reporting a bug
 
-Use the [bug-report form](https://github.com/awaseem/foqos/issues/new?template=01-bug-report.yml)
+Use the [bug-report form](https://github.com/josephsuckling/hushtap/issues/new?template=01-bug-report.yml)
 if you can describe a problem that is not already covered. Include:
 
 - The support answer you tried and what happened, or what you searched for if nothing matched.
@@ -49,11 +49,11 @@ the root cause. A closed report does not necessarily mean a problem was fixed. C
 and linked reports before filing the same issue again.
 
 Foqos supports iPhone and its Mac companion. Running the iPhone app on an iPad does not imply native
-iPad support. Follow [#287](https://github.com/awaseem/foqos/issues/287) for that request.
+iPad support. Follow [#287](https://github.com/josephsuckling/hushtap/issues/287) for that request.
 
 ## Suggesting a feature
 
 Check the available strategies and previous decisions first. Use the
-[feature-request form](https://github.com/awaseem/foqos/issues/new?template=02-feature-request.yml)
+[feature-request form](https://github.com/josephsuckling/hushtap/issues/new?template=02-feature-request.yml)
 to explain the unmet need and why existing options do not cover it. A request does not create a
 commitment to implement it. See [CONTRIBUTING.md](CONTRIBUTING.md) before preparing a contribution.

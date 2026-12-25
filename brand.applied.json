@@ -1,0 +1,9 @@
+{
+  "appName": "Hushtap",
+  "wordmark": "hushtap",
+  "bundlePrefix": "app.hushtap",
+  "teamId": "YR54789JNV",
+  "domain": "hushtap.app",
+  "githubRepo": "josephsuckling/hushtap",
+  "useCustomDomain": false
+}

@@ -19,7 +19,7 @@ use case it does not already cover.
 ## Unverified automated report
 
 Thanks for your interest in contributing. Reports need human verification before submission; please
-see [the contribution guidelines](https://github.com/awaseem/foqos/blob/main/CONTRIBUTING.md).
+see [the contribution guidelines](https://github.com/josephsuckling/hushtap/blob/main/CONTRIBUTING.md).
 I'm closing this unverified report. For a future report, include observed behavior and reproduction
 steps, or measurements and a reproducible workload for a performance claim. Please keep agent
 experiments local.

@@ -1,47 +1,40 @@
 {
-  "fill-specializations" : [
+  "fill-specializations": [
     {
-      "value" : {
-        "automatic-gradient" : "srgb:0.83742,0.83744,0.83743,1.00000"
+      "value": {
+        "automatic-gradient": "srgb:0.83742,0.83744,0.83743,1.00000"
       }
     },
     {
-      "appearance" : "dark",
-      "value" : {
-        "automatic-gradient" : "srgb:0.00000,0.00000,0.00000,1.00000"
+      "appearance": "dark",
+      "value": {
+        "automatic-gradient": "srgb:0.00000,0.00000,0.00000,1.00000"
       }
     }
   ],
-  "groups" : [
+  "groups": [
     {
-      "layers" : [
+      "layers": [
         {
-          "glass" : false,
-          "image-name" : "SVG Image.svg",
-          "name" : "SVG Image",
-          "position" : {
-            "scale" : 0.95,
-            "translation-in-points" : [
-              0,
-              0
-            ]
-          }
+          "glass": false,
+          "image-name": "glyph.png",
+          "name": "glyph"
         }
       ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
       },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
+      "translucency": {
+        "enabled": true,
+        "value": 0.5
       }
     }
   ],
-  "supported-platforms" : {
-    "circles" : [
+  "supported-platforms": {
+    "circles": [
       "watchOS"
     ],
-    "squares" : "shared"
+    "squares": "shared"
   }
 }

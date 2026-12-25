@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "YR54789JNV.app.hushtap"
+        ],
+        "components": [
+          {
+            "/": "/profile/*"
+          },
+          {
+            "/": "/navigate/*"
+          }
+        ]
+      }
+    ]
+  }
+}

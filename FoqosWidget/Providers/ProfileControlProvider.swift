@@ -6,7 +6,7 @@ import WidgetKit
 struct ProfileControlProvider: AppIntentTimelineProvider {
   typealias Entry = ProfileWidgetEntry
   typealias Intent = ProfileSelectionIntent
-  private let logger = Logger(subsystem: "dev.ambitionsoftware.foqos", category: "Widget")
+  private let logger = Logger(subsystem: "app.hushtap", category: "Widget")
 
   func placeholder(in context: Context) -> Entry {
     WidgetPreviewData.entry()
@@ -29,8 +29,8 @@ struct ProfileControlProvider: AppIntentTimelineProvider {
     } catch {
       logger.error("Unable to read widget data: \(error.localizedDescription, privacy: .public)")
       return Entry(
-        date: now, selectedProfileId: nil, profileName: "Foqos", activeSession: nil,
-        profileInfo: nil, deepLinkURL: URL(string: "foqos://"), focusMessage: "",
+        date: now, selectedProfileId: nil, profileName: "Hushtap", activeSession: nil,
+        profileInfo: nil, deepLinkURL: URL(string: "hushtap://"), focusMessage: "",
         useProfileURL: false, isDataUnavailable: true, activityPeriod: configuration.activityPeriod
       )
     }

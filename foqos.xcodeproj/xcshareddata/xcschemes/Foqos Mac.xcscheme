@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "F0A100012F80000100000001"
-               BuildableName = "Foqos for Mac.app"
+               BuildableName = "Hushtap for Mac.app"
                BlueprintName = "Foqos Mac"
                ReferencedContainer = "container:foqos.xcodeproj">
             </BuildableReference>
@@ -70,7 +70,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F0A100012F80000100000001"
-            BuildableName = "Foqos for Mac.app"
+            BuildableName = "Hushtap for Mac.app"
             BlueprintName = "Foqos Mac"
             ReferencedContainer = "container:foqos.xcodeproj">
          </BuildableReference>
@@ -87,7 +87,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F0A100012F80000100000001"
-            BuildableName = "Foqos for Mac.app"
+            BuildableName = "Hushtap for Mac.app"
             BlueprintName = "Foqos Mac"
             ReferencedContainer = "container:foqos.xcodeproj">
          </BuildableReference>

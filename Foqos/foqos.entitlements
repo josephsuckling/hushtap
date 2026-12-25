@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:foqos.app</string>
+		<string>applinks:hushtap.app</string>
 	</array>
 	<key>com.apple.developer.family-controls</key>
 	<true/>
@@ -13,12 +13,12 @@
 		<string>TAG</string>
 	</array>
 	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
-	<string>$(TeamIdentifierPrefix)dev.ambitionsoftware.foqos</string>
+	<string>$(TeamIdentifierPrefix)app.hushtap</string>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.dev.ambitionsoftware.foqos</string>
+		<string>group.app.hushtap</string>
 	</array>
 	<key>com.apple.security.files.user-selected.read-only</key>
 	<true/>
